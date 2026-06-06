@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>رسالة إلى دكتورتي ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Cairo',sans-serif;
+}
+
+body{
+
+background:linear-gradient(135deg,#ff9ecf,#ffb6d9,#ffd6ea);
+
+height:100vh;
+
+overflow:hidden;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+color:white;
+}
+
+.screen{
+
+display:none;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+text-align:center;
+
+padding:25px;
+
+width:100%;
+height:100%;
+}
+
+.active{
+display:flex;
+}
+
+h1{
+
+font-size:3rem;
+
+margin-bottom:20px;
+
+text-shadow:0 0 10px rgba(0,0,0,.2);
+}
+
+p{
+
+font-size:1.3rem;
+
+max-width:800px;
+
+line-height:2;
+}
+
+.btn{
+
+margin-top:25px;
+
+padding:15px 35px;
+
+border:none;
+
+border-radius:20px;
+
+background:white;
+
+color:#ff4f9a;
+
+font-size:1.2rem;
+
+font-weight:bold;
+
+cursor:pointer;
+
+transition:.3s;
+}
+
+.btn:hover{
+
+transform:scale(1.08);
+}
+
+.card{
+
+background:rgba(255,255,255,.15);
+
+backdrop-filter:blur(10px);
+
+padding:40px;
+
+border-radius:30px;
+
+box-shadow:0 0 30px rgba(0,0,0,.15);
+}
+
+.letter{
+
+background:white;
+
+color:#ff4f9a;
+
+padding:30px;
+
+border-radius:25px;
+
+max-width:900px;
+
+max-height:70vh;
+
+overflow:auto;
+
+line-height:2.2;
+
+font-size:1.2rem;
+
+text-align:right;
+}
+
+.heart{
+
+position:absolute;
+
+font-size:25px;
+
+animation:float 8s linear infinite;
+
+opacity:.8;
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(100vh);
+}
+
+100%{
+transform:translateY(-120vh);
+}
+}
+
+.final{
+
+font-size:4rem;
+
+animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+
+0%{transform:scale(1);}
+50%{transform:scale(1.08);}
+100%{transform:scale(1);}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- شاشة البداية -->
+
+<div class="screen active" id="screen1">
+
+<div class="card">
+
+<h1>
+ازي حضرتك يا دكتورة؟ 😌❤️
+</h1>
+
+<p>
+ان شاءالله تكوني حليتي كويس في الامتحان 🫠🩷
+<br>
+النهارده 6/6/2026 🌚
+</p>
+
+<button class="btn"
+onclick="goToScreen('screen2')">
+
+استمرار ❤️
+
+</button>
+
+</div>
+
+</div>
+
+<!-- شاشة الرسالة -->
+
+<div class="screen" id="screen2">
+
+<div class="card">
+
+<h1>
+يوم مميز شبهك 🥹🩷
+</h1>
+
+<button class="btn"
+onclick="showLetter()">
+
+عايز اقولك حبة كلام حب وكدا يعني 😂🩷
+
+</button>
+
+</div>
+
+</div>
+
+<!-- الرسالة -->
+
+<div class="screen" id="screen3">
+
+<div class="letter"
+id="letterBox">
+
+</div>
+
+<button class="btn"
+id="finishBtn"
+style="display:none;"
+onclick="goToScreen('screen4')">
+
+الرسالة دي ملهاش علاقة بالرسايل بتاعة كل يوم 😌🩷
+
+</button>
+
+</div>
+
+<!-- النهاية -->
+
+<div class="screen" id="screen4">
+
+<h1 class="final">
+بحبك يا دكتورتي 🩷
+</h1>
+
+<p>
+عايزك ترتاحي النهارده وتفصلي دماغك علشان تبدأي الايام الجاية مركزة 🩷
+</p>
+
+</div>
+
+<script>
+
+//////////////////////////////////////////////////
+// قلوب طايرة
+//////////////////////////////////////////////////
+
+for(let i=0;i<40;i++){
+
+let heart=document.createElement('div');
+
+heart.classList.add('heart');
+
+heart.innerHTML='🩷';
+
+heart.style.left=Math.random()*100+'%';
+
+heart.style.animationDuration=
+(Math.random()*5+5)+'s';
+
+document.body.appendChild(heart);
+}
+
+//////////////////////////////////////////////////
+
+function goToScreen(id){
+
+document.querySelectorAll('.screen')
+.forEach(screen=>{
+
+screen.classList.remove('active');
+
+});
+
+document.getElementById(id)
+.classList.add('active');
+}
+
+//////////////////////////////////////////////////
+
+const message=`
+
+بطتي 🌚❤️
+
+أنا بكتب الرسالة دي وانتي في الامتحان دلوقتي، ووالله بدعيلك من قلبي ربنا يطمنك ويفرح قلبك ويجبر بخاطرك 🥹🩷
+
+إن شاء الله تطلعي مبسوطة وراضية عن نفسك يا حبيبتي ❤️
+
+النهارده 6/6/2026، وانتي عارفة إني متعود إن أي يوم مميز لازم يبقى ليه رسالة مخصوص 😌🩷
+
+وأصلًا انتي أكتر شخص مميز في حياتي، فطبيعي يبقى ليكي نصيب من الرغي بتاعي 😂❤️
+
+ومش عايز أقولك كلام مكرر أو كلام بقوله كل يوم…
+
+بس الحاجة اللي اكتشفتها فعلًا في فترة امتحاناتك دي إن يومي مبقاش يعرف يعدي من غير وجودك.
+
+تعود؟ تعلق؟ حب؟ سميها زي ما تسميها…
+
+المهم إن النتيجة في الآخر واحدة…
+
+إني بحبك ❤️
+
+وبحب وجودك في حياتي.
+
+وبحب إني أحكيلك أي حاجة تحصل معايا.
+
+وبحب إني أطمن عليكي.
+
+وبحب حتى الحاجات الصغيرة اللي بينا واللي محدش غيرنا ممكن يفهمها 😌🩷
+
+وانتي الشخص الوحيد اللي سلمتله كل نقطة ضعف جوايا.
+
+والشخص الوحيد اللي معنديش أي مشكلة أعمل عشانه أي حاجة وأنا مبسوط.
+
+والشخص الوحيد اللي عمري ما قدرت أعتبره “مجرد حد”.
+
+لأنك بالنسبة ليا أكبر بكتير من كده ❤️
+
+ومستني اليوم اللي نعلن فيه قدام الدنيا كلها عن حبنا، ونبقى أخدنا خطوة الحلال وربنا يجمعنا على خير إن شاء الله 🩷
+
+ويعلم ربنا يا شهد إنك غالية عندي قد إيه…
+
+وأقرب لقلبي قد إيه…
+
+وإن دعائي ليكي بقى جزء من يومي من غير ما أحس ❤️
+
+ربنا يجعلك زوجة صالحة ليا، ويجعلني زوج صالح ليكي، وييسر لينا أمورنا، ويجمعنا على خير ومحبة ومودة ورحمة 🩷
+
+وأوعدك…
+
+طول ما إحنا مع بعض وسند لبعض، هنعدي أي حاجة بإذن الله.
+
+وهنعيش أيام حلوة كتير، فيها راحة، وضحك، ودلع، ورغي مالوش أي لازمة برضو 😂🩷
+
+وخلي بالك من نفسك يا حبيبتي…
+
+علشان فيه شخص هنا بجد بيحبك أوي…
+
+وبيخاف عليكي أوي…
+
+وفخور بيكي اووي والله 🩷🥹🥹
+
+وبيحمد ربنا كل يوم إنه عرفك ❤️
+
+بحبك يادكتورتي 🩷
+`;
+
+//////////////////////////////////////////////////
+
+function showLetter(){
+
+goToScreen('screen3');
+
+const box=
+document.getElementById('letterBox');
+
+let i=0;
+
+const typing=setInterval(()=>{
+
+box.innerHTML+=message.charAt(i);
+
+i++;
+
+if(i>=message.length){
+
+clearInterval(typing);
+
+document
+.getElementById('finishBtn')
+.style.display='inline-block';
+
+}
+
+},35);
+
+}
+
+</script>
+
+</body>
+
+</html>
